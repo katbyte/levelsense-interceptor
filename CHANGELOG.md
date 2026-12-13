@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
+
 ## 0.1.0 (2026-10-20)
 
 The first release: a program that sits between a Level Sense freezer alarm and the Level Sense cloud, and reads the freezer's reports on the way through.
