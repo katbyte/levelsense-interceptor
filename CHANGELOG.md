@@ -4,6 +4,7 @@
 
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Built with Go 1.27.5, which closes a hole that let a forged certificate pass as real.**
+- **Built on go-kt 0.10.0.**
 
 ## 0.1.0 (2026-10-20)
 

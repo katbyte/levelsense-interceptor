@@ -92,7 +92,11 @@ func buildInfoName(o Options) (string, error) {
 
 // register puts the collectors' readings in the registry with the labels on each.
 func register(labels prometheus.Labels, registry *prometheus.Registry, collectors []prometheus.Collector) error {
-	labelled := prometheus.WrapRegistererWith(labels, registry)
+	// with no labels to add the registry is used as it is: the wrapper describes every reading afresh on every scrape, labels or none
+	var labelled prometheus.Registerer = registry
+	if len(labels) > 0 {
+		labelled = prometheus.WrapRegistererWith(labels, registry)
+	}
 	for _, c := range collectors {
 		if err := labelled.Register(c); err != nil {
 			return err

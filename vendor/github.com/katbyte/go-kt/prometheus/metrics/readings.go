@@ -78,8 +78,10 @@ type Number interface {
 // Writer writes a collector's readings. A second reading with the same name and labels is left off: it would spoil the whole page, and what a tool
 // reports on seldom promises that two of its things have different names.
 type Writer struct {
-	ch      chan<- prometheus.Metric
-	values  []string
+	ch     chan<- prometheus.Metric
+	values []string
+	// all is one reading's labels, the writer's values and then the reading's, in a list used again for the next
+	all     []string
 	written map[written]bool
 	seen    map[string]bool
 }
@@ -110,7 +112,8 @@ func (w *Writer) First(kind string, labels ...string) bool {
 // write writes one reading, unless one of that name and those labels is already on the page. One that cannot be written, with the wrong number of
 // labels say, is left off the page and logged, and the rest of the page is still served.
 func (w *Writer) write(d *prometheus.Desc, kind prometheus.ValueType, value float64, labels ...string) {
-	all := slices.Concat(w.values, labels)
+	w.all = append(append(w.all[:0], w.values...), labels...)
+	all := w.all
 
 	key := written{desc: d, labels: strings.Join(all, "\x00")}
 	if w.written[key] {
