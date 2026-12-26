@@ -2,7 +2,6 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/katbyte/levelsense-interceptor?color=blueviolet)](https://github.com/katbyte/levelsense-interceptor/releases/latest)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/katbyte/levelsense-interceptor?color=00ADD8)](https://github.com/katbyte/levelsense-interceptor/blob/main/go.mod)
-[![License](https://img.shields.io/github/license/katbyte/levelsense-interceptor?color=blue)](https://github.com/katbyte/levelsense-interceptor/blob/main/LICENSE)
 ![build](https://github.com/katbyte/levelsense-interceptor/actions/workflows/build.yaml/badge.svg)
 ![tests](https://github.com/katbyte/levelsense-interceptor/actions/workflows/pr-tests.yaml/badge.svg)
 ![lint](https://github.com/katbyte/levelsense-interceptor/actions/workflows/pr-golangci-lint.yaml/badge.svg)
