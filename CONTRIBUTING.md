@@ -10,4 +10,5 @@ Issues and pull requests are welcome.
 
 - Changes collect under "Unreleased" in the [changelog](CHANGELOG.md).
 - A version is tagged when a batch is worth upgrading for.
+- The tag must be signed (`git tag -s`); the release refuses one that is not.
 - Breaking changes are grouped into one release, not shipped one at a time.

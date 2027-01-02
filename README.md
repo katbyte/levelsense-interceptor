@@ -28,6 +28,13 @@ docker build -t levelsense-interceptor .
 
 or `go install github.com/katbyte/levelsense-interceptor@latest`.
 
+Every release is signed with cosign and carries a record of how it was built. To check a download, or the image:
+
+```bash
+gh attestation verify levelsense-interceptor_*_linux_amd64.tar.gz --repo katbyte/levelsense-interceptor
+gh attestation verify oci://ghcr.io/katbyte/levelsense-interceptor:latest --repo katbyte/levelsense-interceptor
+```
+
 ## Setting it up
 
 1. **Run it on a host where port 80 is free.** [`docker-compose.yml`](docker-compose.yml) builds and runs it, taking the freezer's requests on port 80 and serving the readings on 9125. A reverse proxy already on port 80 that sends everything to HTTPS will not do: the freezer only speaks plain HTTP.

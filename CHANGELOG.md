@@ -5,6 +5,8 @@
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Built with Go 1.27.5, which closes a hole that let a forged certificate pass as real.**
 - **Built on go-kt 0.12.1.**
+- **Signed releases**, each with a record of how it was built. `gh attestation verify` checks a download.
+- **A release needs a signed tag.** One made without `git tag -s` stops before anything is built.
 
 ## 0.1.0 (2026-10-20)
 
